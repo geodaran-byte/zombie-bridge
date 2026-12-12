@@ -1,5 +1,5 @@
-const CACHE='zombie-bridge-v1.1.1';
-const ASSETS=['./','./index.html','./game.js?v=1.1.1','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='zombie-bridge-v1.2.0';
+const ASSETS=['./','./index.html','./game.js?v=1.2.0','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(p,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('zombie-bridge-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
